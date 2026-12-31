@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#141116">
+  <meta name="description" content="Выберите момент из мультфильма «Будет ласковый дождь», который хотите встретить ровно в полночь. Репетиция и автозапуск на 31 декабря.">
+  <title>До полуночи — Будет ласковый дождь</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M12 6.7V12l3.7 2.4"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 1.5 1.5 1.5h13Q20 20.5 20 19v-3"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4.6 8a8.6 8.6 0 1 1-1 7M4.5 3.2v5H9.8M12 7.8V12l2.8 1.9"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M6.5 4v16l13-8Z" fill="currentColor"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-screen" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M21 10V7.5h-9l-2-3H3v15h16l3-9.5H6l-3 9"/></symbol>
+  </svg>
+
+  <div id="home">
+    <header class="mast">
+      <div class="brand"><img src="./favicon.svg" alt="" width="34" height="34">До полуночи</div>
+      <a class="download" href="https://github.com/hackdeviljin/laskoviy_dojd_start_2027/raw/refs/heads/main/RainClock-Lite.apk" download="RainClock-Lite.apk">
+        <svg aria-hidden="true"><use href="#i-down"/></svg>
+        <span><span class="long">Скачать для </span>Android<span class="short"> APK</span></span>
+      </a>
+    </header>
+    <main>
+      <section class="scene" aria-label="Время и обратный отсчёт">
+        <div class="dial">
+          <svg class="scale" viewBox="0 0 600 200" aria-hidden="true" fill="none">
+            <path d="M24 197a308 308 0 0 1 552 0" pathLength="48" stroke="currentColor" stroke-width="8" stroke-dasharray=".1 .9"/>
+            <path d="M24 197a308 308 0 0 1 552 0" pathLength="12" stroke="currentColor" stroke-width="18" stroke-dasharray=".04 .96"/>
+            <path d="M300 0q1 23 14 24-13 1-14 23-1-22-14-23Q299 23 300 0" fill="#ffca79"/>
+          </svg>
+          <div id="date"></div>
+          <time id="clock" aria-label="Текущее время">--:--:--</time>
+          <div id="source"></div>
+        </div>
+        <figure>
+          <img src="./table.jpg" alt="Робот и четыре силуэта за праздничным столом при свечах. Кадр из мультфильма «Будет ласковый дождь»." width="1920" height="816" fetchpriority="high">
+        </figure>
+        <dl class="counters">
+          <div><dt>До начала фильма</dt><dd id="toFilm">--:--:--</dd></div>
+          <div><dt>До Нового года</dt><dd id="toYear">--:--:--</dd></div>
+        </dl>
+      </section>
+
+      <section class="setup" aria-labelledby="filmName">
+        <h1 id="filmName">Будет ласковый дождь</h1>
+        <div id="fileRow" hidden>
+          <input id="file" class="visually-hidden" type="file" accept="video/*,.mp4,.webm,.m4v,.mkv">
+          <label for="file"><svg aria-hidden="true"><use href="#i-file"/></svg>Выбрать видео</label>
+          <span id="mediaStatus" role="status"></span>
+        </div>
+
+        <fieldset>
+          <legend class="visually-hidden">Что должно произойти в полночь?</legend>
+          <div class="headings" aria-hidden="true"><span>В полночь</span><span>Старт 31 декабря</span></div>
+          <label class="choice">
+            <input type="radio" name="slot" value="0" checked>
+            <span>Первый удар часов</span><time>23:54:17</time>
+          </label>
+          <label class="choice">
+            <input type="radio" name="slot" value="1">
+            <span>«Дамы и господа…»</span><time>23:53:58</time>
+          </label>
+          <label class="choice">
+            <input type="radio" name="slot" value="2">
+            <span>«С Новым…»</span><time>23:53:55</time>
+          </label>
+          <label class="choice">
+            <input type="radio" name="slot" value="3">
+            <span>00:00 в кадре</span><time>23:54:16</time>
+          </label>
+        </fieldset>
+
+        <button id="arm" class="main-action" type="button">
+          <svg class="arm-symbol" aria-hidden="true"><use href="#i-clock"/></svg>
+          <svg class="cancel-symbol" aria-hidden="true"><use href="#i-close"/></svg>
+          <span data-label>Включить автостарт</span>
+        </button>
+        <div class="actions">
+          <button id="watch" type="button"><svg aria-hidden="true"><use href="#i-play"/></svg><span data-label>Смотреть</span></button>
+          <button id="test" type="button"><svg aria-hidden="true"><use href="#i-replay"/></svg><span data-label>Тест полуночи</span></button>
+        </div>
+        <p id="status" role="status"></p>
+        <noscript>Разрешите JavaScript в браузере, чтобы запустить плеер и включить часы.</noscript>
+      </section>
+    </main>
+  </div>
+
+  <section id="player" aria-label="Просмотр мультфильма" hidden>
+    <div class="screen">
+      <video id="video" playsinline preload="metadata" src="./rain.mp4" controls aria-label="Будет ласковый дождь"></video>
+      <div class="tools">
+        <button id="exit" type="button"><svg aria-hidden="true"><use href="#i-close"/></svg><span data-label>Выйти</span></button>
+        <button id="expand" type="button" aria-label="Полноэкранный режим" title="Полноэкранный режим"><svg aria-hidden="true"><use href="#i-screen"/></svg></button>
+        <div class="wall-time"><time id="playerClock">--:--:--</time><span id="playerYear"></span></div>
+      </div>
+    </div>
+
+    <aside id="trial" hidden aria-label="Репетиция полуночи">
+      <div class="simulated">
+        <h2>Тест полуночи</h2>
+        <time id="testClock">23:59:50</time>
+        <div id="testHint"></div>
+        <div class="track"><progress id="testProgress" max="16" value="0" aria-label="Ход теста"></progress></div>
+      </div>
+      <div class="reading">
+        <h3 id="testCue"></h3>
+        <dl class="counters">
+          <div><dt>В фильме</dt><dd id="testPosition">--:--,---</dd></div>
+          <div><dt>Цель в 00:00:00</dt><dd id="testTarget">--:--,---</dd></div>
+        </dl>
+        <p id="testResult" role="status"></p>
+      </div>
+      <button id="repeat" class="main-action" type="button"><svg aria-hidden="true"><use href="#i-replay"/></svg><span data-label>Повторить</span></button>
+    </aside>
+  </section>
+</body>
+</html>
