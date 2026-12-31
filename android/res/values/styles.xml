@@ -1,0 +1,11 @@
+<resources>
+    <color name="launcher_bg">#100610</color>
+    <style name="Screen" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#141116</item>
+        <item name="android:navigationBarColor">#141116</item>
+        <item name="android:statusBarColor">#141116</item>
+        <item name="android:colorAccent">#BDE2DA</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+</resources>
