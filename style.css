@@ -76,6 +76,7 @@ button svg, a svg, label svg {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: .45rem;
   min-height: clamp(64px, 10vh, 100px);
 }
 .brand {
@@ -87,8 +88,10 @@ button svg, a svg, label svg {
   letter-spacing: -.025em;
   color: var(--ink);
 }
-.brand img { width: 1.8em; height: auto }
+.brand img { width: 1.95em; height: auto; border-radius: 27% }
 .download {
+  flex: none;
+  white-space: nowrap;
   color: var(--quiet);
   font-size: .925rem;
   font-weight: 500;
@@ -406,6 +409,9 @@ progress::-moz-progress-bar { background: var(--aqua) }
   .tools button { padding: .4rem .55rem; min-width: 44px }
   #exit span { position: absolute; clip-path: inset(50%) }
   #playerYear { font-size: .75rem }
+}
+@media (max-width: 370px) {
+  .download .platform { display: none }
 }
 @media (max-width: 345px) {
   .dial { padding-top: 9% }
